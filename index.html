@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hijau Nusantara — Toko Tanaman</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span>Hijau Nusantara</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#products" onclick="backToMenu()">Tanaman</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+      <div class="nav-cart" onclick="toggleCart()">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <button class="nav-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-tag">🌿 Tanaman Segar Pilihan</p>
+      <h1>Hadirkan Alam<br /><em>ke Rumah Anda</em></h1>
+      <p class="hero-desc">Koleksi tanaman hias, tanaman obat, dan tanaman buah berkualitas tinggi. Dikirim langsung ke pintu Anda.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary" onclick="backToMenu()">Lihat Koleksi</a>
+        <a href="#about" class="btn-outline">Pelajari Lebih</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Tanaman Hias" />
+        <div class="hero-badge">
+          <span class="badge-num">500+</span>
+          <span class="badge-txt">Jenis Tanaman</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat-item">
+        <i class="fa-solid fa-seedling"></i>
+        <h3>500+</h3>
+        <p>Jenis Tanaman</p>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-truck"></i>
+        <h3>2.000+</h3>
+        <p>Pesanan Terkirim</p>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-star"></i>
+        <h3>4.9/5</h3>
+        <p>Rating Pelanggan</p>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>100%</h3>
+        <p>Garansi Tumbuh</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU KATEGORI -->
+  <section class="products-section" id="products">
+
+    <!-- VIEW 1: Menu Kategori -->
+    <div id="menuView">
+      <div class="section-header">
+        <p class="section-tag">Koleksi Kami</p>
+        <h2>Pilih Kategori <em>Tanaman</em></h2>
+        <p class="section-desc">Temukan tanaman impian Anda dari koleksi pilihan kami.</p>
+      </div>
+      <div class="category-menu">
+        <div class="category-card" onclick="openCategory('hias')">
+          <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&q=80" alt="Tanaman Hias" />
+            <div class="cat-overlay"></div>
+          </div>
+          <div class="cat-body">
+            <div class="cat-icon"><i class="fa-solid fa-spa"></i></div>
+            <h3>Tanaman Hias</h3>
+            <p>Percantik ruangan dengan koleksi tanaman hias premium</p>
+            <span class="cat-count" id="count-hias">14 produk</span>
+          </div>
+        </div>
+        <div class="category-card" onclick="openCategory('obat')">
+          <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?w=600&q=80" alt="Tanaman Obat" />
+            <div class="cat-overlay"></div>
+          </div>
+          <div class="cat-body">
+            <div class="cat-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+            <h3>Tanaman Obat</h3>
+            <p>Herbal dan tanaman berkhasiat untuk kesehatan keluarga</p>
+            <span class="cat-count" id="count-obat">10 produk</span>
+          </div>
+        </div>
+        <div class="category-card" onclick="openCategory('buah')">
+          <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80" alt="Tanaman Buah" />
+            <div class="cat-overlay"></div>
+          </div>
+          <div class="cat-body">
+            <div class="cat-icon"><i class="fa-solid fa-apple-whole"></i></div>
+            <h3>Tanaman Buah</h3>
+            <p>Nikmati buah segar hasil panen dari pekarangan sendiri</p>
+            <span class="cat-count" id="count-buah">11 produk</span>
+          </div>
+        </div>
+        <div class="category-card" onclick="openCategory('kaktus')">
+          <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=600&q=80" alt="Kaktus & Sukulen" />
+            <div class="cat-overlay"></div>
+          </div>
+          <div class="cat-body">
+            <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
+            <h3>Kaktus & Sukulen</h3>
+            <p>Koleksi kaktus dan sukulen unik yang tahan kering</p>
+            <span class="cat-count" id="count-kaktus">9 produk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: Daftar Produk -->
+    <div id="productView" style="display:none;">
+      <div class="product-view-header">
+        <button class="back-btn" onclick="backToMenu()">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu
+        </button>
+        <div class="section-header" style="margin-bottom:24px;">
+          <p class="section-tag" id="activeCategoryTag">Tanaman Hias</p>
+          <h2 id="activeCategoryTitle">Koleksi <em>Tanaman Hias</em></h2>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Cari tanaman..." oninput="filterProducts()" />
+      </div>
+
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <p>Memuat produk...</p>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>Tidak ada tanaman yang ditemukan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&q=80" alt="Tentang Kami" />
+    </div>
+    <div class="about-content">
+      <p class="section-tag">Tentang Kami</p>
+      <h2>Kami Percaya Setiap Rumah <em>Butuh Tanaman</em></h2>
+      <p>Hijau Nusantara berdiri sejak 2018 dengan misi menghadirkan tanaman berkualitas ke seluruh Indonesia. Kami bekerja sama dengan petani lokal terpercaya untuk memastikan setiap tanaman sehat dan segar.</p>
+      <ul class="about-list">
+        <li><i class="fa-solid fa-check"></i> Tanaman langsung dari kebun</li>
+        <li><i class="fa-solid fa-check"></i> Dikemas dengan aman & ramah lingkungan</li>
+        <li><i class="fa-solid fa-check"></i> Garansi tumbuh 30 hari</li>
+        <li><i class="fa-solid fa-check"></i> Konsultasi perawatan gratis</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Hubungi Kami</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-tag">Kontak</p>
+      <h2>Ada Pertanyaan? <em>Hubungi Kami</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <h4>Alamat</h4>
+            <p>Jl. Raya Curungrejo, Kepanjen, Jawa Timur</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div>
+            <h4>WhatsApp</h4>
+            <p>+62 822-2165-9442</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <h4>Email</h4>
+            <p>aalifdayat@gmail.com</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitOrder(event)">
+        <h3>Pesan Sekarang</h3>
+        <input type="text" id="orderName" placeholder="Nama Lengkap" required />
+        <input type="tel" id="orderPhone" placeholder="Nomor WhatsApp" required />
+        <input type="text" id="orderAddress" placeholder="Alamat Pengiriman" required />
+        <textarea id="orderNote" placeholder="Catatan pesanan (opsional)" rows="3"></textarea>
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Pesanan
+        </button>
+        <p class="form-note">Pesanan akan dikonfirmasi via WhatsApp dalam 1x24 jam.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <i class="fa-solid fa-leaf"></i>
+          <span>Hijau Nusantara</span>
+        </div>
+        <p>Menghadirkan keindahan alam ke setiap sudut rumah Anda.</p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#products">Tanaman</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Kategori</h4>
+        <ul>
+          <li><a href="#">Tanaman Hias</a></li>
+          <li><a href="#">Tanaman Obat</a></li>
+          <li><a href="#">Tanaman Buah</a></li>
+          <li><a href="#">Kaktus & Sukulen</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Hijau Nusantara. Dibuat dengan <i class="fa-solid fa-heart"></i> untuk pecinta tanaman.</p>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-basket-shopping"></i> Keranjang</h3>
+      <button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <p>Keranjang masih kosong</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button class="btn-primary" onclick="openCheckoutModal()">
+        <i class="fa-solid fa-bag-shopping"></i> Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeCheckoutModal()"></div>
+  <div class="checkout-modal" id="checkoutModal">
+    <div class="modal-header">
+      <div>
+        <h3>Form Pemesanan</h3>
+        <p>Isi data untuk proses pengiriman</p>
+      </div>
+      <button class="modal-close" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="checkoutForm" onsubmit="submitCheckout(event)">
+
+        <div class="form-group">
+          <label>NAMA LENGKAP <span>*</span></label>
+          <input type="text" id="ckName" placeholder="Nama lengkap Anda" required />
+        </div>
+
+        <div class="form-group">
+          <label>NO. HP / WHATSAPP <span>*</span></label>
+          <input type="tel" id="ckPhone" placeholder="08xxxxxxxxxx" required />
+        </div>
+
+        <div class="form-group">
+          <label>ALAMAT PENGIRIMAN <span>*</span></label>
+          <textarea id="ckAddress" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota" rows="3" required></textarea>
+          <button type="button" class="gps-btn" onclick="getGPSLocation()">
+            <i class="fa-solid fa-location-dot"></i> Gunakan Lokasi Saya (GPS)
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>PEMBAYARAN</label>
+          <select id="ckPayment">
+            <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
+            <option value="Transfer Bank (Mandiri)">Transfer Bank (Mandiri)</option>
+            <option value="Transfer Bank (BRI)">Transfer Bank (BRI)</option>
+            <option value="DANA">DANA</option>
+            <option value="OVO">OVO</option>
+            <option value="GoPay">GoPay</option>
+            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+          </select>
+        </div>
+
+        <div class="order-summary">
+          <div class="summary-title">
+            <i class="fa-solid fa-cart-shopping"></i> RINGKASAN PESANAN
+          </div>
+          <div id="summaryItems"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">Rp 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Ongkos kirim</span>
+            <span class="free-shipping">Gratis</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="summaryTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-submit-checkout" id="ckSubmitBtn">
+          <i class="fa-solid fa-paper-plane"></i> Konfirmasi Pesanan
+        </button>
+        <p class="form-note">Pesanan akan dikonfirmasi via WhatsApp dalam 1x24 jam.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
